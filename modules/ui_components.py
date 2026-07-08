@@ -313,18 +313,23 @@ def review_hover_html(count, snippets, label=None):
 
 
 def sidebar_nav():
-    """Custom sidebar navigation: 回首頁 + 三入口 (replaces default 'app' entry)."""
-    links = [
-        ("app.py", "🏯 回首頁"),
+    """Custom sidebar navigation: 回首頁(index.py 首頁) + 三入口。"""
+    # 回首頁 → 首頁 index.py，於「原視窗」開啟（不開新分頁）
+    if hasattr(st, "page_link"):
+        st.page_link("index.py", label="🏯 回首頁", use_container_width=True)
+    else:
+        st.markdown('<a href="./" target="_self">🏯 回首頁</a>',
+                    unsafe_allow_html=True)
+    pages = [
         ("pages/1_🏠_房東入口.py", "🏠 房東入口"),
         ("pages/2_🔍_租客入口.py", "🔍 租客入口"),
         ("pages/3_📊_後台分析.py", "📊 後台分析"),
     ]
     if hasattr(st, "page_link"):
-        for path, label in links:
+        for path, label in pages:
             st.page_link(path, label=label)
     else:
-        for path, label in links:
+        for path, label in pages:
             if st.button(label, key=f"nav_{path}", use_container_width=True):
                 st.switch_page(path)
     st.divider()
